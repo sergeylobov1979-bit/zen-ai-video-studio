@@ -53,7 +53,7 @@ function setMode(m){mode=m;document.getElementById('textTab').classList.toggle('
 function preset(k,el){document.getElementById('prompt').value=prompts[k];document.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
 document.getElementById('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const p=document.getElementById('preview');p.src=URL.createObjectURL(f);p.style.display='block'});
 async function startGeneration(){
- const s=document.getElementById('status'), btn=document.querySelector('.primary'), worker=document.getElementById('workerUrl').value.trim().replace(/\\/$/,'');
+ const s=document.getElementById('status'), btn=document.querySelector('.primary'), worker=document.getElementById('workerUrl').value.trim().replace(/\/$/,'');
  const prompt=document.getElementById('prompt').value.trim(), video=document.getElementById('resultVideo'), download=document.getElementById('downloadVideo');
  video.style.display='none'; download.style.display='none'; s.style.display='block';
  if(!worker){s.textContent='Сначала нужно развернуть сервер Cloudflare Worker и вставить его адрес сюда.';return}
@@ -71,7 +71,7 @@ async function startGeneration(){
   if(!response.ok){let msg='Ошибка сервера ('+response.status+')';try{msg=(await response.json()).error||msg}catch{}throw new Error(msg)}
   if(!response.body)throw new Error('Сервер не вернул поток генерации.');
   const reader=response.body.getReader(), decoder=new TextDecoder();let buffer='', videoUrl='';
-  while(true){const part=await reader.read();if(part.done)break;buffer+=decoder.decode(part.value,{stream:true});const blocks=buffer.split(/\\r?\\n\\r?\\n/);buffer=blocks.pop()||'';
+  while(true){const part=await reader.read();if(part.done)break;buffer+=decoder.decode(part.value,{stream:true});const blocks=buffer.split(/\r?\n\r?\n/);buffer=blocks.pop()||'';
    for(const block of blocks){const ev=(block.match(/^event:\\s*(.+)$/m)||[])[1]||'';const line=(block.match(/^data:\\s*(.+)$/m)||[])[1];if(!line)continue;
     if(ev==='error')throw new Error(line);
     if(ev==='complete'){const data=JSON.parse(line);videoUrl=findVideoUrl(data);if(videoUrl)break}
@@ -86,7 +86,7 @@ async function startGeneration(){
  finally{btn.disabled=false;btn.textContent='Создать видео'}
 }
 function findVideoUrl(value){
- if(typeof value==='string' && /^https?:\\/\\//.test(value) && /\\.(mp4|webm)(\\?|$)/i.test(value))return value;
+ if(typeof value==='string' && /^https?:\/\//.test(value) && /\.(mp4|webm)(\?|$)/i.test(value))return value;
  if(Array.isArray(value)){for(const v of value){const found=findVideoUrl(v);if(found)return found}}
  if(value && typeof value==='object'){for(const [k,v] of Object.entries(value)){if((k==='url'||k==='path')&&typeof v==='string'&&/^https?:\\/\\//.test(v))return v;const found=findVideoUrl(v);if(found)return found}}
  return '';
