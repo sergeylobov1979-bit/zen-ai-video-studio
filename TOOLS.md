@@ -7,8 +7,8 @@
 - **GitHub Pages** — публикация мобильного интерфейса.
 - **Cloudflare Workers** — лёгкий API-шлюз между браузером и генераторами.
 - **Hugging Face Spaces / Gradio API** — удалённые модели генерации.
-- **LTX Video** — режим «Текст → видео».
-- **Wan 2.2** — режим «Фото → видео».
+- **LTX Video** — текущий прототип text-to-video шлюза. Важно: исходный репозиторий LTX-Video помечен разработчиком как legacy; для новых развёртываний Lightricks рекомендует LTX-2.5 и отдельный репозиторий LTX-2.
+- **Wan 2.2** — текущий прототип image-to-video шлюза; официальная реализация требует PyTorch и GPU, поэтому на телефон её не устанавливаем.
 
 ## Установочная конфигурация репозитория
 
@@ -45,6 +45,9 @@
 - Hugging Face Spaces API: https://huggingface.co/docs/hub/spaces-api-endpoints
 - Cloudflare Wrangler Action: https://github.com/cloudflare/wrangler-action
 - Cloudflare Workers CI/CD: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/
+- LTX-Video (legacy): https://github.com/Lightricks/LTX-Video
+- LTX-2 / LTX-2.5: https://github.com/Lightricks/LTX-2
+- Wan 2.2: https://github.com/Wan-Video/Wan2.2
 - FFmpeg: https://github.com/FFmpeg/FFmpeg
 - Gradio JavaScript client: https://github.com/gradio-app/gradio
 
